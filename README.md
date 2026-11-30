@@ -39,3 +39,17 @@
 `setup-gua.ps1` は正式addon ZIPのSHA256を固定し、起動時と限定smokeは実DLLのbuild-info（flavor、remoteEnabled、remotePermissionCeiling、source/build ID）を検査します。`dist/facility-build-manifest.json` はEXE/DLL hashと実行検証範囲を結び付けるサンプル側のreceiptです。上流addon ZIPには独立manifestがないため、上流の検証済みmanifestと偽って扱いません。`-Smoke` なしのbuildはremoteValidation未実行を明記します。
 
 sourceは固有port18742、配布smokeは18743を使います。通常起動の既定18732とセーブ先は変更しません。
+
+## Gua Playtest で「施設内でのしゃがみ操作」を実行する
+
+> Gua Playtest の記録・再生機能はまだ実装途中です。以下の固定シナリオは実行できますが、ゲーム本編を通して記録したプレイを次のビルドで再生し、回帰テストできるところまでは設定できていません。
+
+タイトルの seed 3001・bugs=[]・run=0 から開始し、スポーン地点でしゃがむ。クリック中に経過時間のHUD表示が変化しにくいよう、Godotの時間倍率は0.001に設定する。電源A/Bが未復旧のまま、HUDに `CROUCH` が出れば合格だ。
+
+Windows の Gua Playtest Runner にプロファイル `facility-crouch` を登録する。Runner がジョブで指定されたプロファイルを選び、ゲームを起動する。
+
+1. [Scenario](playtest/scenario.json) を Runner 管理下の設定ディレクトリに配置する。配布物の `facility-build-manifest.json` と照合し、`FacilityEscape.exe` と同梱の Gua DLL の SHA256 を確認する。
+2. 専用の作業ディレクトリと、その中に `appdata`、`save`、`runs` を用意する。[Environment テンプレート](playtest/environment.template.json) を作業ディレクトリに `environment.json` として保存し、`buildId` を `sha256-<EXEの小文字SHA256>` に設定する。
+3. [Runner プロファイルのひな形](playtest/profiles.template.json) の `<CONFIG>`、`<GAME>`、`<RUN>` をそれぞれ設定・配布物・作業ディレクトリの絶対パスに、`<SHA256>` を同じEXEの小文字SHA256に置換する。このプロファイルを Runner 側の `profiles.json` に追加し、`headless --connect` の `--profiles` で指定する。反映には Runner の再起動が必要だ。
+
+Runner はジョブを受け取ると登録済みの引数をそのまま使う。別の実行に保存データを持ち越したくない場合は、新しい作業ディレクトリを割り当てる。RunResult と Trace はその中の `runs/` に保存される。[Gua Playtest の Runner 設定](https://github.com/gua-project/gua-playtest/blob/main/docs/cli.md)

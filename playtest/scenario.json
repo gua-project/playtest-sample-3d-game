@@ -1,0 +1,126 @@
+{
+  "kind": "scenario",
+  "schemaVersion": 1,
+  "scenarioId": "sample.facility.crouch",
+  "definitionVersion": "v1",
+  "name": "施設内でのしゃがみ操作",
+  "setup": {
+    "kind": "all",
+    "conditions": [
+      {
+        "kind": "assertion",
+        "read": {
+          "target": {
+            "source": "ui",
+            "selector": {
+              "id": {
+                "value": "start"
+              }
+            }
+          },
+          "region": "standard",
+          "field": "visible",
+          "valueType": {
+            "type": "bool"
+          }
+        },
+        "quantifier": "one",
+        "operator": "equals",
+        "expected": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "kind": "assertion",
+        "read": {
+          "target": {
+            "source": "ui",
+            "selector": {
+              "role": {
+                "value": "text"
+              },
+              "visible": true
+            }
+          },
+          "region": "standard",
+          "field": "text",
+          "valueType": {
+            "type": "string"
+          }
+        },
+        "quantifier": "any",
+        "operator": "equals",
+        "expected": {
+          "type": "string",
+          "value": "scenario=facility-r1 | seed=3001 | bugs=[] | run=0"
+        }
+      }
+    ]
+  },
+  "goal": {
+    "objective": "タイトルの seed 3001・bugs=[]・run=0 から開始し、スポーン地点でしゃがむ。クリック中に経過時間のHUD表示が変化しにくいよう、Godotの時間倍率は0.001に設定する。電源A/Bが未復旧のまま、HUDに `CROUCH` が出れば合格だ。",
+    "success": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "assertion",
+          "read": {
+            "target": {
+              "source": "ui",
+              "selector": {
+                "role": {
+                  "value": "text"
+                },
+                "visible": true
+              }
+            },
+            "region": "standard",
+            "field": "text",
+            "valueType": {
+              "type": "string"
+            }
+          },
+          "quantifier": "any",
+          "operator": "contains",
+          "expected": {
+            "type": "string",
+            "value": "FACILITY 03 | A:false B:false"
+          }
+        },
+        {
+          "kind": "assertion",
+          "read": {
+            "target": {
+              "source": "ui",
+              "selector": {
+                "role": {
+                  "value": "text"
+                },
+                "visible": true
+              }
+            },
+            "region": "standard",
+            "field": "text",
+            "valueType": {
+              "type": "string"
+            }
+          },
+          "quantifier": "any",
+          "operator": "contains",
+          "expected": {
+            "type": "string",
+            "value": "| CROUCH |"
+          }
+        }
+      ]
+    }
+  },
+  "constraints": {
+    "allowedActionIds": [
+      "click"
+    ],
+    "maxActions": 2,
+    "maxDurationMilliseconds": 90000
+  }
+}

@@ -1,5 +1,7 @@
 # Playtest接続条件と独立期待値（未実行）
 
+「施設内でのしゃがみ操作」の実行手順は [README](../README.md) を参照する。以下は追加の検証項目と作成時点の引継ぎ記録だ。
+
 以下はIssue #1から記述した期待値であり、実行Traceから自動生成していない。[playtest-handoff.json](playtest-handoff.json) のE01～E07が参照する。実行基盤・Scenario実形式・Environment・予算をPlaytest側で接続するまで、全項目は未実行。正常初期状態はseed=3001、facility-r1、bugs OFF。既知バグは各IDだけをONにした対照として扱う。
 
 ## 接続条件と未実行範囲
