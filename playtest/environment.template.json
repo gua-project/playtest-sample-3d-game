@@ -1,0 +1,75 @@
+{
+  "kind": "environment",
+  "schemaVersion": 1,
+  "environmentId": "facility-windows-player",
+  "buildId": "bind-from-package-manifest",
+  "connection": {
+    "endpoint": "ws://127.0.0.1:18358"
+  },
+  "profile": "Player",
+  "limits": {
+    "maxDurationMilliseconds": 90000,
+    "maxActions": 2,
+    "maxDecisions": 4,
+    "prepareTimeoutMilliseconds": 15000,
+    "cleanupTimeoutMilliseconds": 5000,
+    "plannerTimeoutMilliseconds": 1000,
+    "waitTimeoutMilliseconds": 5000,
+    "maxSegmentMilliseconds": 5000,
+    "maxLatenessMilliseconds": 1000,
+    "maxObservationNodes": 1000,
+    "maxObservationBytes": 1048576,
+    "regexTimeoutMilliseconds": 100,
+    "regexMaxPatternLength": 1024,
+    "stagnationActionLimit": 12,
+    "stagnationRepeatLimit": 4,
+    "recoveryDecisionLimit": 2,
+    "traceMaxBytes": 8388608,
+    "traceMaxEvents": 10000,
+    "traceQueueCapacity": 1024,
+    "traceMaxAttachmentBytes": 1048576
+  },
+  "permissions": {
+    "actionIds": [
+      "click"
+    ],
+    "rawInput": false,
+    "reads": [
+      {
+        "target": {
+          "source": "ui",
+          "selector": {
+            "role": {
+              "value": "text"
+            },
+            "visible": true
+          }
+        },
+        "region": "standard",
+        "field": "text",
+        "valueType": {
+          "type": "string"
+        }
+      },
+      {
+        "target": {
+          "source": "ui",
+          "selector": {
+            "id": {
+              "value": "start"
+            }
+          }
+        },
+        "region": "standard",
+        "field": "visible",
+        "valueType": {
+          "type": "bool"
+        }
+      }
+    ]
+  },
+  "trace": {
+    "captureMode": "streaming",
+    "savePolicy": "always"
+  }
+}
