@@ -49,7 +49,7 @@ Playtestの正式Scenario/Environment/予算/Trace等への接続は未実装・
 
 CIは公式 [gua-tester/godot v3.2](https://github.com/gua-project/gua-tester/tree/v3.2/godot)、commit `9a819e252d714ecec80d0d206f3c8894cb8a13a1` を利用する。Godot4.7と `gua-plugin-tag=gua-v1.5.4` を固定した。source importの終了エラーが起きた場合は既存診断を参照して失敗として報告し、actionをコピーして独自runnerで回避しない。
 
-描画・実入力はsource headless回帰の判定対象外で、現在は未検証。実行方法は [本書の実行方法](#サンプル回帰を実行する)、テスト契約は [test-matrix.md](test-matrix.md) を参照する。
+描画・実入力はsource headless回帰の判定対象外。描画はREADMEのVisualテスト3画面のみを比較する。実行方法は [本書の実行方法](#サンプル回帰を実行する)、テスト契約は [test-matrix.md](test-matrix.md) を参照する。
 
 ## 判定と証拠
 
