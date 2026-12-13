@@ -17,3 +17,10 @@ docs/evidence/**/*.trx
 docs/evidence/export-controls/**/*-console.txt
 docs/evidence/export-controls/**/*-editor.txt
 docs/evidence/**/*-save.json
+
+# Additional SDK payloads restored by setup-gua.ps1
+/addons/gua/.standard/
+/addons/gua/.variants/
+/addons/gua/.linux_variants/
+/addons/gua/.web_variants/
+/addons/gua/editor/

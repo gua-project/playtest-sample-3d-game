@@ -18,7 +18,7 @@
   "environment": {
     "os": "Windows x64",
     "godot": "4.7",
-    "gua": "1.2.0",
+    "gua": "1.5.4",
     "prerequisite": "Microsoft Visual C++ x64 runtime MSVCP140/VCRUNTIME140 family",
     "languages": [
       "ja",

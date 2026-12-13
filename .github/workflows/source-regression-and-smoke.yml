@@ -34,8 +34,8 @@ jobs:
           godot-version: '4.7'
           godot-status: stable
           gua-repository: gua-project/gua
-          gua-plugin-tag: gua-v1.2.0
-          gua-plugin-asset-pattern: gua-godot-addon-v1.2.0.zip
+          gua-plugin-tag: gua-v1.5.4
+          gua-plugin-asset-pattern: gua-godot-addon-v1.5.4.zip
           project-path: .
           test-project: tests/Facility.Regression/Facility.Regression.csproj
           test-logger: trx;LogFileName=source-regression.trx

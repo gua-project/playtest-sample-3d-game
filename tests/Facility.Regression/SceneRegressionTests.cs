@@ -31,7 +31,7 @@ public sealed class SceneRegressionTests
         Directory.CreateDirectory(temporary);
         observations.Clear();
         Assert.That(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root, "addons", "gua", "bin", "gua_godot.windows.debug.x86_64.dll")))).ToLowerInvariant(),
-            Is.EqualTo("dbf23cf68206b7c918d4790ba606ce62048e13e3438e306e4dccd4e117e5872e"), "pinned official Development debug DLL");
+            Is.EqualTo("1d735eaa495053f2645b56a883d52b14cf220647b2d4a4afc034579b020ca755"), "pinned official Development debug DLL");
         host = GodotSceneTestHost.Load("res://main.tscn", new GodotSceneTestHostOptions
         {
             ProjectPath = root,
@@ -54,10 +54,10 @@ public sealed class SceneRegressionTests
         var version = host.GetVersion();
         Assert.Multiple(() =>
         {
-            Assert.That(version.CoreVersion, Is.EqualTo("1.2.0"));
-            Assert.That(version.RuntimeVersion, Is.EqualTo("1.2.0"));
-            Assert.That(version.GodotPluginVersion, Is.EqualTo("1.2.0"));
-            Assert.That(version.BuildId, Is.EqualTo("2e12fb3cfdf822418f349515027d6f620c5ee63b"));
+            Assert.That(version.CoreVersion, Is.EqualTo("1.5.4"));
+            Assert.That(version.RuntimeVersion, Is.EqualTo("1.5.4"));
+            Assert.That(version.GodotPluginVersion, Is.EqualTo("1.5.4"));
+            Assert.That(version.BuildId, Is.EqualTo("cb3e80c16a29e346d989b60518e0b53fe2c8b302"));
         });
     }
 

@@ -14,8 +14,8 @@ const exe=await readFile(join(source,'FacilityEscape.exe'));
 const dll=await readFile(join(source,'gua_godot.windows.release.x86_64.dll'));
 const official=await readFile(join(root,'addons/gua/bin/gua_godot.windows.release.x86_64.dll'));
 function amd64(data){assert.equal(data.toString('ascii',0,2),'MZ');const pe=data.readUInt32LE(0x3c);assert.equal(data.toString('ascii',pe,pe+4),'PE\0\0');assert.equal(data.readUInt16LE(pe+4),0x8664);}
-amd64(exe);amd64(dll);assert.equal(hash(dll),hash(official),'official Gua 1.2.0 release DLL');
-assert.equal(hash(dll),'19a2bdd6cc6f3533ada6c5af02ba4b3dfcb95536a451216fb99d9e39ec1c6d0a','pinned release SDK DLL, independently of installed addon');
+amd64(exe);amd64(dll);assert.equal(hash(dll),hash(official),'official Gua 1.5.4 release DLL');
+assert.equal(hash(dll),'3266179e0e72892cd53b5b8576611dbdc89ac2ce6a515f934aed86b5198dddb3','pinned release SDK DLL, independently of installed addon');
 assert.equal(exe.toString('ascii',exe.length-4),'GDPC');
 const packSize=Number(exe.readBigUInt64LE(exe.length-12)),packOffset=exe.length-12-packSize;
 assert.ok(packOffset>1024*1024&&packSize>1024);
@@ -38,7 +38,7 @@ assert.ok(buildLine,'actual exported DLL build-info must be available');
 const buildInfo=JSON.parse(buildLine.slice('FACILITY_GUA_BUILD_INFO='.length));
 assert.equal(buildInfo.flavor,'development');assert.equal(buildInfo.remoteEnabled,true);
 assert.equal(buildInfo.remotePermissionCeiling,'debug');assert.equal(buildInfo.configuration,'Release');
-assert.equal(buildInfo.sourceCommit,'2e12fb3cfdf822418f349515027d6f620c5ee63b');
+assert.equal(buildInfo.sourceCommit,'cb3e80c16a29e346d989b60518e0b53fe2c8b302');
 assert.equal(buildInfo.buildId,buildInfo.sourceCommit);
 const report={kind:'limited-distribution-smoke',exeSha256:hash(exe),dllSha256:hash(dll),officialDllMatch:true,peArchitecture:'AMD64',packSize,packOffset,
  buildInfo,
