@@ -27,8 +27,8 @@ public sealed class ExportedExecutableSmoke
         Assert.That(nativeInfo["flavor"]!.GetValue<string>(), Is.EqualTo("development"));
         Assert.That(nativeInfo["remoteEnabled"]!.GetValue<bool>(), Is.True);
         Assert.That(nativeInfo["remotePermissionCeiling"]!.GetValue<string>(), Is.EqualTo("debug"));
-        Assert.That(nativeInfo["sourceCommit"]!.GetValue<string>(), Is.EqualTo("2e12fb3cfdf822418f349515027d6f620c5ee63b"));
-        var nativeRoot = Path.Combine(root, "vendor", "nuget", "gua.core", "1.2.0", "runtimes", "win-x64", "native");
+        Assert.That(nativeInfo["sourceCommit"]!.GetValue<string>(), Is.EqualTo("cb3e80c16a29e346d989b60518e0b53fe2c8b302"));
+        var nativeRoot = Path.Combine(root, "vendor", "nuget", "gua.core", "1.5.4", "runtimes", "win-x64", "native");
         var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(nativeRoot, "gua-core-build-manifest.json")))!;
         Assert.That(manifest["build"]!.ToJsonString(), Is.EqualTo(nativeInfo.ToJsonString()));
         var coreEntry = manifest["files"]!.AsArray().Single(entry => entry!["path"]!.GetValue<string>() == "gua.dll")!;
@@ -52,8 +52,8 @@ public sealed class ExportedExecutableSmoke
         {
             await GuaAssertions.WaitForVisibleAsync(context, "start", TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(50));
             var version = context.GetVersion();
-            Assert.That(version.CoreVersion, Is.EqualTo("1.2.0"));
-            Assert.That(version.BuildId, Is.EqualTo("2e12fb3cfdf822418f349515027d6f620c5ee63b"));
+            Assert.That(version.CoreVersion, Is.EqualTo("1.5.4"));
+            Assert.That(version.BuildId, Is.EqualTo("cb3e80c16a29e346d989b60518e0b53fe2c8b302"));
             await GuaAssertions.Query(context).ById("start").ClickAsync(timeout: TimeSpan.FromSeconds(5));
             await GuaAssertions.WaitUntilAsync(() => Tree()["screen"]!.GetValue<string>() == "play", "ordinary start", TimeSpan.FromSeconds(3));
             var before = Z();

@@ -1,6 +1,6 @@
 # テスト契約・初期条件・独立期待値と実行層
 
-source scene起動は正式 `Gua.Testing.Godot 1.2.0`、固定操作・期待値・待機は `Gua.Testing 1.2.0`。両NuGetのrepository commitは `2e12fb3cfdf822418f349515027d6f620c5ee63b`。配布EXEのE2E基盤はPlaytest側に置き、サンプル内へ第二のrunnerを作らない。
+source scene起動は正式 `Gua.Testing.Godot 1.5.4`、固定操作・期待値・待機は `Gua.Testing 1.5.4`。両NuGetのrepository commitは `cb3e80c16a29e346d989b60518e0b53fe2c8b302`。配布EXEのE2E基盤はPlaytest側に置き、サンプル内へ第二のrunnerを作らない。
 
 ## 現行回帰
 
